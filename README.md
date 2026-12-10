@@ -1,28 +1,28 @@
 # AI Design System
 
-AI Design System es el sistema de diseño de HealthCare App. Reúne las decisiones visuales, los componentes y los patrones de interacción que usaremos para que las personas puedan consultar y dar seguimiento a su información de salud de forma clara, coherente y accesible.
+AI Design System is the design system for HealthCare App. It brings together the visual foundations, components, and interaction patterns we will use to help people find and track their health information in a clear, consistent, and accessible way.
 
-## Qué es HealthCare App
+## What is HealthCare App?
 
-HealthCare App es un portal personal de salud. Desde el portal, cada persona podrá:
+HealthCare App is a personal health portal. From the portal, people will be able to:
 
-- Consultar sus recetas y la medicación que debe tomar.
-- Revisar los análisis y chequeos que se ha hecho durante el año y consultar sus citas, como una visita al dentista.
-- Grabar sus consultas y tomar notas para recordar lo que habló durante la cita.
-- Conversar con un agente de IA sobre cómo se siente.
-- Fijar objetivos anuales de revisión de la vista, salud dental y medicina general, y seguir su progreso en un panel con datos y métricas.
+- View their prescriptions and see which medications they need to take.
+- Review the tests and checkups they have had during the year and see their appointments, such as a visit to the dentist.
+- Record their consultations and take notes to remember what they discussed during each visit.
+- Talk with an AI agent about how they are feeling.
+- Set annual goals for eye exams, dental checkups, and primary care visits, and track their progress on a dashboard with data and metrics.
 
-## Para quién es
+## Who is it for?
 
-HealthCare App está pensada para personas que quieren organizar sus consultas, tratamientos y revisiones de salud en un solo lugar. AI Design System está dirigido a quienes diseñan y desarrollan el portal. Les dará una base común para construir sus pantallas y flujos.
+HealthCare App is for people who want to organize their appointments, treatments, and checkups in one place. AI Design System is for the designers and developers building the portal. It will give them a shared foundation for building its screens and user flows.
 
-## Qué vamos a construir
+## What we will build
 
-- **Fundamentos y tokens de diseño** para compartir decisiones de color, tipografía y espaciado entre diseño y código.
-- **Componentes reutilizables** como botones, campos de formulario, tarjetas y avisos, con estados documentados.
-- **Patrones de interfaz** para mostrar recetas y resultados, organizar citas y notas, presentar conversaciones con el agente de IA y visualizar el progreso de las revisiones.
-- **Documentación de uso y accesibilidad** con ejemplos y criterios de contraste, navegación por teclado y foco visible.
+- **Design foundations and tokens** to share color, typography, and spacing decisions between design and code.
+- **Reusable components** such as buttons, form fields, cards, and alerts, with documented states.
+- **Interface patterns** for displaying prescriptions and test results, organizing appointments and notes, presenting conversations with the AI agent, and showing progress toward checkup goals.
+- **Usage and accessibility documentation** with examples and guidance on contrast, keyboard navigation, and visible focus indicators.
 
-## Estado del proyecto
+## Project status
 
-El proyecto está en su etapa inicial. Este README documenta el propósito y el alcance previsto. La implementación de los tokens, los componentes y los flujos está pendiente.
+The project is in its early stages. This README documents its purpose and planned scope. Implementation of the tokens, components, and user flows is still pending.
