@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #2fcbd2;
+  --color-primary-hover: #26b7bf;
+  --color-primary-active: #24b0b8;
+  --color-primary-outline: #176970;
+  --color-on-primary: #083b40;
+}
