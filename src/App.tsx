@@ -8,6 +8,7 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react';
+import { ComponentExamples } from './ComponentExamples';
 import {
   palette,
   radiusSamples,
@@ -19,6 +20,7 @@ import {
 } from './tailwindDefaults';
 
 const sections = [
+  { id: 'components', label: 'Components' },
   { id: 'colors', label: 'Colors' },
   { id: 'spacing', label: 'Spacing' },
   { id: 'radii', label: 'Radii' },
@@ -201,7 +203,7 @@ export default function App() {
               Tailwind
             </h1>
             <p className="max-w-[48ch] text-base leading-relaxed text-stone-700">
-              A reference for Tailwind CSS v4 defaults. Names like <code>primary</code> and <code>danger</code> will come from the roles we define for HealthCare App.
+              A reference for Tailwind CSS v4 defaults and the first components for HealthCare App.
             </p>
           </div>
           <nav aria-label="On this page" className="mb-9 border-y border-stone-300 py-3">
@@ -216,6 +218,10 @@ export default function App() {
             </ul>
           </nav>
           <div className="grid gap-12">
+            <section id="components" aria-labelledby="components-title" className="grid gap-5">
+              <SectionTitle id="components-title" title="Components" />
+              <ComponentExamples />
+            </section>
             <ColorPalette />
             <SpacingScale />
             <RadiusScale />
