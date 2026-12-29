@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #087f69;
+  --color-primary-hover: #076c58;
+  --color-primary-active: #055846;
+  --color-primary-outline: #076c58;
+  --color-on-primary: #ffffff;
+  --color-secondary-ink: #246958;
+  --color-secondary-outline: #618f84;
+  --color-danger: #b1000a;
+  --color-danger-hover: #980009;
+  --color-danger-active: #800008;
+}

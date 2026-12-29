@@ -2,10 +2,10 @@ import type { TablerIcon } from '@tabler/icons-react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 const variants = {
-  primary: 'border-transparent bg-emerald-800 text-white enabled:hover:bg-emerald-900',
-  secondary: 'border-stone-400 bg-white text-stone-900 enabled:hover:bg-stone-100',
-  ghost: 'border-transparent bg-transparent text-emerald-950 enabled:hover:bg-emerald-50',
-  danger: 'border-transparent bg-red-700 text-white enabled:hover:bg-red-800',
+  primary: 'border-primary-outline bg-primary text-on-primary enabled:hover:bg-primary-hover enabled:active:bg-primary-active',
+  secondary: 'border-secondary-outline bg-white text-secondary-ink enabled:hover:bg-emerald-50 enabled:active:bg-emerald-100',
+  ghost: 'border-transparent bg-transparent text-secondary-ink enabled:hover:bg-emerald-50',
+  danger: 'border-transparent bg-danger text-white enabled:hover:bg-danger-hover enabled:active:bg-danger-active',
 };
 
 const sizes = {
@@ -32,7 +32,7 @@ export function Button({
 }: ButtonProps) {
   const classes = [
     'inline-flex items-center justify-center gap-2 rounded-lg border text-center leading-5 font-semibold',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-outline',
     'disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors',
     variants[variant],
     sizes[size],
