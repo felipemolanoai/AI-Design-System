@@ -11,6 +11,13 @@ AI Design System is the design system for HealthCare App, a personal health app.
 - Use Tabler Icons for icons.
 - Build UI components from scratch without a component library.
 
+## Decisions
+
+- Architecture Decision Records (ADRs) live in `docs/adr/`.
+- Read the ADRs in that directory before proposing changes to the design system's scope or principles.
+- Do not contradict an ADR without writing a new ADR documenting the new decision.
+- Add each new ADR to `docs/adr/` in the same pull request as the decision it records.
+
 ## How we work
 
 - Read this guide before starting any task in this repository.
