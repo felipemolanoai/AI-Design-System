@@ -2,9 +2,12 @@
 
 ## Estado
 
-Proposed.
+- **Status:** Accepted
+- **Status date:** 2026-12-29
+- **Created:** 2026-12-29
+- **Author:** Felipe Molano
 
-Author: Felipe Molano.
+Every ADR records its author, creation date, current status, and the date that status was last decided, using the `YYYY-MM-DD` format. The status date records the decision; it is not necessarily the date a pull request is merged.
 
 ## Contexto
 
@@ -12,24 +15,38 @@ AI Design System supports HealthCare App, a single-brand web application for per
 
 The initial [design system audit](../audit.md) inventories `Badge`, `Button`, `Card`, and `Input`. It also records direct Tailwind color and spacing choices and a small set of semantic color tokens. The assistant screen reviewed in section 5 reuses all four components, but also defines colors, dimensions, and compositions directly. The audit did not find copied component implementations or unsupported component names or props in that screen.
 
-We need a shared, checkable direction for people and agents creating future interfaces. The existing audit and the `antes` branch preserve the baseline before these rules; they do not establish that the system already meets the proposed principles.
+We need a shared, checkable direction for people and agents creating future interfaces. The existing audit and the `antes` branch preserve the baseline before these rules; they do not establish that the system already meets the principles.
 
 ## Decisión
 
-The proposed scope is the single-brand React web experience for HealthCare App, including its dashboard, screens, shared foundations, components, and documentation. Native applications and multi-brand support are outside this ADR's current scope. Tailwind remains the styling mechanism, Tabler Icons the icon source, and reusable UI components are maintained in this project rather than imported from a component library.
+The scope is the single-brand React web experience for HealthCare App, including its dashboard, screens, shared foundations, components, and documentation. Native applications and multi-brand support are outside this ADR's current scope. Tailwind remains the styling mechanism, Tabler Icons the icon source, and reusable UI components are maintained in this project rather than imported from a component library.
 
-We propose five principles for new or changed design-system and application work:
+We adopt five principles for new or changed design-system and application work:
 
-1. **Semantic visual tokens.** Every color, spacing value, and corner radius used by a component or screen must resolve to a project-defined semantic token. Tailwind utilities are acceptable when they consume those tokens; direct palette names, default spacing or radius steps, and arbitrary values for these properties are not substitutes. Review the token definitions and the classes or styles used in the change.
-2. **Reuse before duplication.** When an existing project component satisfies a UI need, screens must use it rather than recreate its markup and behavior. If no component fits, document the gap and compose or propose an appropriate reusable component instead of claiming one already exists. Review imports and implementations against the component inventory.
-3. **Document component contracts.** Each new or changed public component must document its name, supported props, variants, sizes, defaults, and relevant states; unsupported variants must not be presented as available. Verify the documentation against the exported TypeScript API and examples.
-4. **Design for accessible use.** WCAG 2.2 AA is the accessibility target for new or changed UI. Review keyboard operation, visible focus, accessible names, and text and non-text contrast for the affected states, and record the checks and any unresolved findings with the change. Passing these checks alone does not establish full WCAG conformance.
-5. **Support responsive layouts and consistent icons.** New or changed screens must be usable at narrow and wide viewport widths without losing content or requiring page-level horizontal scrolling; intentionally scrollable regions must remain operable. Use Tabler Icons, hide decorative icons from assistive technology, and give icon-only controls an accessible name. Review both viewport widths and icon semantics.
+1. **All visual values come from tokens.** Design-controlled colors, spacing, typography, radii, borders, dimensions, shadows, and icon sizes must come from centralized project token definitions. Palette colors, hex values, arbitrary Tailwind values, and hard-coded visual numbers belong in the token definitions, not scattered across components or screens. Tailwind utilities may be used when they consume project tokens.
+2. **Components use semantic tokens and a common vocabulary.** Components consume semantic tokens rather than primitive palette or scale values. Their public APIs use a shared vocabulary: `variant` for visual treatment, `size` for component size, `tone` for semantic intent, and `padding` for internal spacing. Component-specific props and supported values must be documented; a new name or meaning must be added to the vocabulary rather than invented silently. Docs, Storybook, exported types, defaults, and states must agree.
+3. **Screens compose AI Design System components.** Screens use project components for UI and interactions. Semantic HTML and classes for layout are allowed for composition, but screens do not recreate component styling or pass `className` to project components. When a required component is missing, document the gap and add or propose it in the design system. Each new or changed screen needs a Storybook story with representative states; review it at widths of 320 and 1280 CSS pixels, including intentional scroll regions.
+4. **Aim for WCAG 2.2 AA.** New and changed UI must target WCAG 2.2 AA. Controls need accessible names, keyboard operation, visible focus, adequate target size, and applicable contrast; states must not rely on color alone. Check each affected story and record results and unresolved findings. These checks do not establish full WCAG conformance.
+5. **Build components with our technology.** Components are maintained in this repository using React and Tailwind, without a third-party UI component library. Icons come from Tabler Icons; decorative icons are hidden from assistive technology and icon-only controls have accessible names.
+
+### Comprobación de los principios
+
+| Principle | Reviewing code | In Storybook |
+| --- | --- | --- |
+| 1. Visual tokens | Trace visual values to centralized tokens; flag direct values. | — |
+| 2. Semantic tokens and vocabulary | Check component tokens and props against the documented vocabulary. | Check documented props, variants, defaults, and states. |
+| 3. Screen composition | Check project component imports, layout-only classes, and no `className` props. | Check usage and screen layouts at 320 and 1280 px. |
+| 4. Accessibility | Check names, labels, and state cues in the implementation. | Check contrast, keyboard, focus, and target size per story. |
+| 5. Own components and icons | Check dependencies and imports for UI libraries and non-Tabler icons. | — |
+
+For contrast, check at least 4.5:1 for normal text, 3:1 for large text, and 3:1 for applicable UI boundaries, state indicators, and essential graphics, subject to WCAG exceptions. Target-size checks must use the WCAG 2.2 AA criteria and their exceptions. Responsive checks must verify that content and controls remain available without page-level horizontal scrolling and that intentional scroll regions remain operable.
+
+A check is pending if the relevant story, token definition, vocabulary, documentation, or evidence is missing; it must not be marked as passed by assumption. The repository currently defines some color tokens in `src/index.css` and has stories for the four audited components, but it does not yet have a complete semantic token set or a screen story for `antes`.
 
 ## Consecuencias
 
 - New work has reviewable rules for styling, component reuse, public APIs, accessibility, responsive behavior, and icons. Designers, engineers, and agents can evaluate the same evidence in a change.
-- Existing raw Tailwind values and arbitrary dimensions identified in the audit remain part of the baseline; this ADR does not change code or assert current compliance. Semantic tokens and any missing component documentation must be defined before the corresponding proposed rules can be satisfied.
+- Existing raw Tailwind values, direct screen styling, and `className` props identified in the audit remain part of the baseline; accepting this ADR does not change code or assert current compliance. Semantic tokens, a documented prop vocabulary, component documentation, and screen stories must be completed as needed before the corresponding checks can pass.
 - The token rule requires a semantic mapping and may limit direct use of Tailwind defaults. Teams must maintain these mappings as the interface and the dashboard grow.
 - WCAG 2.2 AA is a target, not a conformance claim. Keyboard, focus, contrast, and responsive checks add review work; a complete accessibility evaluation requires more than the checks listed here.
 - The `antes` branch remains an unchanged reference for comparing future rule-guided work with the audited baseline.
