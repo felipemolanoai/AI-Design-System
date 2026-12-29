@@ -2,9 +2,12 @@
 
 ## Estado
 
-Accepted.
+- **Status:** Accepted
+- **Status date:** 2026-12-29
+- **Created:** 2026-12-29
+- **Author:** Felipe Molano
 
-Author: Felipe Molano.
+Every ADR records its author, creation date, current status, and the date that status was last decided, using the `YYYY-MM-DD` format. The status date records the decision; it is not necessarily the date a pull request is merged.
 
 ## Contexto
 
