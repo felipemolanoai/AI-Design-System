@@ -1,0 +1,153 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import tokens from '../../tokens/tokens.json';
+
+export const primitives = tokens.primitive;
+export const entries = (group) => Object.entries(group)
+  .filter(([name]) => !name.startsWith('$'))
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
+
+export const dimension = ({ value, unit }) => `${value}${unit}`;
+export const color = ({ colorSpace, components, alpha, hex }) => {
+  const [first, second, third] = components;
+  if (colorSpace === 'oklch') {
+    const lightness = first === 'none' ? first : `${Number((first * 100).toFixed(6))}%`;
+    return `oklch(${lightness} ${second} ${third})`;
+  }
+  return hex ?? `color(srgb ${components.join(' ')} / ${(alpha ?? 1) * 100}%)`;
+};
+
+export const font = (families) => families
+  .map((name) => name.includes(' ') ? JSON.stringify(name) : name)
+  .join(', ');
+
+export const Samples = ({ group, format = String, children }) => (
+  <ul role="list" className="m-0 grid list-none gap-2 p-0">
+    {entries(group).map(([name, { $value }]) => (
+      <li key={name} className="grid min-w-0 gap-2 rounded-lg border border-stone-200 px-3 py-2 sm:grid-cols-[minmax(8rem,1fr)_2fr] sm:items-center">
+        <span className="min-w-0 font-mono text-sm [overflow-wrap:anywhere]">
+          <strong>{name}</strong> <span className="text-stone-600">{format($value)}</span>
+        </span>
+        <div aria-hidden="true" className="min-w-0">{children($value)}</div>
+      </li>
+    ))}
+  </ul>
+);
+
+export const SampleBar = ({ width }) => (
+  <div className="h-2 rounded-full bg-stone-100">
+    <div className="h-full max-w-full rounded-full bg-stone-700" style={{ width }} />
+  </div>
+);
+
+export const Colors = () => entries(primitives.color).map(([family, ramp]) => (
+  <section key={family} aria-labelledby={`palette-${family}`}>
+    <h3 id={`palette-${family}`}>{family}</h3>
+    <ul role="list" className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-2 p-0">
+      {entries(ramp).map(([shade, { $value }]) => (
+        <li key={shade} className="min-w-0 rounded-lg border border-stone-200 p-2">
+          <div aria-hidden="true" className="mb-2 h-10 rounded-sm border border-black/10" style={{ backgroundColor: color($value) }} />
+          <span className="block font-mono text-sm font-semibold">{family}-{shade}</span>
+          <span className="block font-mono text-xs text-stone-600">{color($value)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+));
+
+export const shadow = primitives.shadow;
+export const shadowOffset = dimension(shadow.offset['400'].$value);
+export const shadowBlur = dimension(shadow.blur['800'].$value);
+export const shadowColor = color(shadow.color['25'].$value);
+export const ShadowSample = ({ offset = shadowOffset, blur = shadowBlur, ink = shadowColor }) => (
+  <div className="rounded-md bg-stone-100 p-5">
+    <div className="h-7 w-16 rounded-sm border border-stone-200 bg-white" style={{ boxShadow: `0 ${offset} ${blur} ${ink}` }} />
+  </div>
+);
+
+<Meta title="Fundamentos/Primitivos" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" precedence="tokens-preview" />
+
+# Primitive tokens
+
+## Colors
+
+<Colors />
+
+## Spacing
+
+<Samples group={primitives.spacing} format={dimension}>
+  {(value) => <SampleBar width={dimension(value)} />}
+</Samples>
+
+## Border radii
+
+<Samples group={primitives.radius} format={dimension}>
+  {(value) => <div className="h-10 w-20 border border-stone-400 bg-stone-100" style={{ borderRadius: dimension(value) }} />}
+</Samples>
+
+## Border widths
+
+<Samples group={primitives['border-width']} format={dimension}>
+  {(value) => <div className="h-10 w-20 border-solid border-stone-700 bg-stone-100" style={{ borderWidth: dimension(value) }} />}
+</Samples>
+
+## Typography
+
+### Font families
+
+<Samples group={primitives['font-family']} format={font}>
+  {(value) => <span style={{ fontFamily: font(value) }}>HealthCare App · Aa 0123</span>}
+</Samples>
+
+### Font sizes
+
+<Samples group={primitives['font-size']} format={dimension}>
+  {(value) => <span style={{ fontFamily: font(primitives['font-family'].sans.$value), fontSize: dimension(value) }}>Aa 0123</span>}
+</Samples>
+
+### Font weights
+
+<Samples group={primitives['font-weight']}>
+  {(value) => <span style={{ fontFamily: font(primitives['font-family'].sans.$value), fontWeight: value }}>HealthCare App · Aa 0123</span>}
+</Samples>
+
+### Line heights
+
+<Samples group={primitives['line-height']} format={dimension}>
+  {(value) => (
+    <div className="text-base" style={{ lineHeight: dimension(value) }}>
+      HealthCare App<br />Aa 0123
+    </div>
+  )}
+</Samples>
+
+## Shadow parts
+
+Each row varies one value. The other parts use a {shadowOffset} vertical offset, a {shadowBlur} blur, and {shadowColor}.
+
+### Offset
+
+<Samples group={shadow.offset} format={dimension}>
+  {(value) => <ShadowSample offset={dimension(value)} />}
+</Samples>
+
+### Blur
+
+<Samples group={shadow.blur} format={dimension}>
+  {(value) => <ShadowSample blur={dimension(value)} />}
+</Samples>
+
+### Color
+
+<Samples group={shadow.color} format={color}>
+  {(value) => <ShadowSample ink={color(value)} />}
+</Samples>
+
+## Breakpoints
+
+Minimum viewport widths shown relative to the widest breakpoint.
+
+<Samples group={primitives.breakpoint} format={dimension}>
+  {({ value }) => <SampleBar width={`${value / primitives.breakpoint['500'].$value.value * 100}%`} />}
+</Samples>
