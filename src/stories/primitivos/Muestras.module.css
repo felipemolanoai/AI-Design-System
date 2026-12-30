@@ -1,0 +1,79 @@
+.palettes {
+  container-type: inline-size;
+}
+
+.palette + .palette {
+  margin-block-start: 1.75rem;
+}
+
+.palette h3.paletteTitle {
+  margin: 0 0 0.625rem;
+  font: 650 0.875rem/1.45 var(--default-mono-font-family, ui-monospace, monospace);
+}
+
+ul.paletteGrid,
+ul.sampleList {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.paletteGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: 1rem 0.75rem;
+}
+
+ul.paletteGrid > li,
+ul.sampleList > li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shade,
+.sampleMeta {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  overflow-wrap: anywhere;
+}
+
+ul.paletteGrid > li.shade > :is(strong, span),
+ul.sampleList > li.sampleRow > .sampleMeta > :is(strong, span) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.swatch {
+  block-size: 4.25rem;
+  margin-block-end: 0.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 0.5rem;
+}
+
+.value {
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+ul.sampleList > li.sampleRow {
+  display: grid;
+  gap: 0.625rem;
+  padding-block: 0.625rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+@container (min-width: 62rem) {
+  ul.paletteGrid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  ul.sampleList > li.sampleRow {
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+    align-items: center;
+  }
+}
