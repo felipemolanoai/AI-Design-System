@@ -1,4 +1,8 @@
+import { ColorSpace, inGamut, OKLCH, parse, serialize, sRGB, to } from 'colorjs.io/fn';
 import tokens from '../../../tokens/tokens.json';
+
+ColorSpace.register(OKLCH);
+ColorSpace.register(sRGB);
 
 type DimensionValue = { value: number; unit: string };
 type ColorValue = {
@@ -34,6 +38,24 @@ export function color({ colorSpace, components, alpha, hex }: ColorValue) {
   }
 
   return hex ?? `color(${colorSpace} ${components.join(' ')} / ${(alpha ?? 1) * 100}%)`;
+}
+
+export function colorFamilies() {
+  const { brand, stone, ...otherColors } = primitives.color;
+  return [['brand', brand], ['stone', stone], ...namedEntries(otherColors)] as const;
+}
+
+export function describeColor(value: ColorValue) {
+  const css = color(value);
+  const parsed = parse(css);
+  return {
+    css,
+    hex: (value.hex ?? serialize(to(parsed, sRGB), { format: 'hex', collapse: false })).toUpperCase(),
+    mapped: !inGamut(parsed, sRGB, { epsilon: 0.00001 }),
+    oklch: value.colorSpace === 'oklch'
+      ? css
+      : serialize(to(parsed, OKLCH), { precision: 5 }),
+  };
 }
 
 export function font(families: string[]) {

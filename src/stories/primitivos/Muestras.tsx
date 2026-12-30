@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { color, dimension, font, list, namedEntries, primitives } from './tokens';
+import { color, colorFamilies, describeColor, dimension, font, list, primitives } from './tokens';
 import type { TokenGroup } from './tokens';
+import styles from './Muestras.module.css';
 
 type SamplesProps<Value> = {
   group: TokenGroup<Value>;
@@ -10,11 +11,12 @@ type SamplesProps<Value> = {
 
 function Samples<Value>({ group, format = String, children }: SamplesProps<Value>) {
   return (
-    <ul role="list" className="m-0 grid list-none gap-2 p-0">
+    <ul role="list" className={styles.sampleList}>
       {list(group).map(({ name, value }) => (
-        <li key={name} className="grid min-w-0 gap-2 rounded-lg border border-stone-200 px-3 py-2 sm:grid-cols-[minmax(8rem,1fr)_2fr] sm:items-center">
-          <span className="min-w-0 font-mono text-sm [overflow-wrap:anywhere]">
-            <strong>{name}</strong> <span className="text-stone-600">{format(value)}</span>
+        <li key={name} className={styles.sampleRow}>
+          <span className={styles.sampleMeta}>
+            <strong>{name}</strong>
+            <span className={styles.value}>{format(value)}</span>
           </span>
           <div aria-hidden="true" className="min-w-0">{children(value)}</div>
         </li>
@@ -32,23 +34,28 @@ function SampleBar({ width }: { width: string }) {
 }
 
 export function Colors() {
-  return namedEntries(primitives.color).map(([family, ramp]) => (
-    <section key={family} aria-labelledby={`palette-${family}`}>
-      <h3 id={`palette-${family}`}>{family}</h3>
-      <ul role="list" className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-2 p-0">
-        {list(ramp).map(({ name: shade, value }) => {
-          const cssColor = color(value);
-          return (
-            <li key={shade} className="min-w-0 rounded-lg border border-stone-200 p-2">
-              <div aria-hidden="true" className="mb-2 h-10 rounded-sm border border-black/10" style={{ backgroundColor: cssColor }} />
-              <span className="block font-mono text-sm font-semibold">{family}-{shade}</span>
-              <span className="block font-mono text-xs text-stone-600">{cssColor}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ));
+  return (
+    <div className={styles.palettes}>
+      {colorFamilies().map(([family, ramp]) => (
+        <section key={family} className={styles.palette} aria-labelledby={`palette-${family}`}>
+          <h3 id={`palette-${family}`} className={styles.paletteTitle}>color.{family}</h3>
+          <ul role="list" className={styles.paletteGrid}>
+            {list(ramp).map(({ name: shade, value }) => {
+              const { css, hex, mapped, oklch } = describeColor(value);
+              return (
+                <li key={shade} className={styles.shade}>
+                  <div aria-hidden="true" className={styles.swatch} style={{ backgroundColor: css }} />
+                  <strong>{family}-{shade}</strong>
+                  <span className={styles.value}>{hex}{mapped && ' · sRGB'}</span>
+                  <span className={styles.value}>{oklch}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
 }
 
 export function Spacing() {
