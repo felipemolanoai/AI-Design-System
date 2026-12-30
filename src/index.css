@@ -1,7 +1,7 @@
 @import "tailwindcss";
+@config "../tokens/tailwind-theme.js";
 
 @theme {
-  --color-primary: #087f69;
   --color-primary-hover: #076c58;
   --color-primary-active: #055846;
   --color-primary-outline: #076c58;
